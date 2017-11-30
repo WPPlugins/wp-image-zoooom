@@ -27,6 +27,7 @@ jQuery(document).ready(function( $ ){
             window.resizeEvt = setTimeout(function() {
                 $(".zoomContainer").remove();
                 $(".zoooom, .zoooom img, .attachment-shop_single").image_zoom(options);
+                $(".tax-product_cat .products img").image_zoom(options);
             }, 500);
         });
     });

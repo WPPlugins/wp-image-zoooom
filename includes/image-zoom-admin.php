@@ -231,8 +231,147 @@ class ImageZoooom_Admin {
                 'value' => false,
                 'input_form' => 'checkbox',
             ),
+        );
+
+        $pro_fields = array(
+            'remove_lightbox_thumbnails' => array(
+                'label' => __('Remove the Lightbox on thumbnail images', 'zoooom'),
+                'value' => false,
+                'pro' => true,
+                'input_form' => 'checkbox',
+            ),
+            'remove_lightbox' => array(
+                'label' => __('Remove the Lightbox', 'zoooom'),
+                'value' => false,
+                'pro' => true,
+                'input_form' => 'checkbox',
+            ),
+            'force_attachments' => array(
+                'label' => __('Enable on attachments pages', 'zoooom'),
+                'value' => false,
+                'pro' => true,
+                'input_form' => 'checkbox',
+            ),
+            'flexslider' => array(
+                'label' => __('FlexSlider container class', 'zoooom'),
+                'value' => '',
+                'pro' => true,
+                'input_form' => 'input_text',
+            ),
+            'huge_it_gallery' => array(
+                'label' => __('Huge IT Gallery id', 'zoooom'),
+                'value' => '',
+                'pro' => true,
+                'input_form' => 'input_text',
+            ),
+            'onClick' => array(
+                'label' => __('Enable the zoom on ...', 'zoooom'),
+                'values' => array(
+                    'false' => 'mouse hover',
+                    'true' => 'mouse click',
+                ),
+                'value' => 'false',
+                'input_form' => 'radio',
+                'pro' => true,
+            ),
+            'ratio' => array(
+                'label' => __('Zoom Level', 'zoooom'),
+                'values' => array(
+                    'default' => array( '/images/zoom_level_default.svg', __('Default', 'zoooom') ),
+                    '1.5' => array( '/images/zoom_level_15.svg', __('1,5 times', 'zoooom') ),
+                    '2' => array( '/images/zoom_level_2.svg', __('2 times', 'zoooom') ),
+                    '2.5' => array( '/images/zoom_level_25.svg', __('2,5 times', 'zoooom') ),
+                    '3' => array( '/images/zoom_level_3.svg', __('3 times', 'zoooom') ),
+                ),
+                'value' => 'default',
+                'input_form' => 'buttons',
+                'pro' => true,
+            ),
+            'lensColour' => array(
+                'label' => __('Lens Color', 'zoooom' ),
+                'value' => '#ffffff',
+                'pro' => true,
+                'input_form' => 'input_color',
+            ),
+            'lensOverlay' => array(
+                'label' => __('Show as Grid', 'zoooom' ),
+                'value' => false,
+                'pro' => true,
+                'input_form' => 'checkbox',
+            ),
+            'zwResponsive' => array(
+                'label' => __('Responsive', 'zoooom'),
+                'input_form' => 'checkbox',
+                'pro' => true,
+                'value' => false,
+            ),
+            'zwResponsiveThreshold' => array(
+                'label' => __('Responsive Threshold', 'zoooom'),
+                'pro' => true,
+                'post_input' => 'px',
+                'value' => '',
+                'input_form' => 'input_text',
+            ),
+            'zwPositioning' => array(
+                'label' => __('Positioning', 'zoooom'),
+                'values' => array(
+                    'right_top' => array('/images/type_zoom_window_right_top.svg', __('Right Top', 'zoooom')),
+                    'right_bottom' => array('/images/type_zoom_window_right_bottom.svg', __('Right Bottom', 'zoooom')),
+                    'right_center' => array('/images/type_zoom_window_right_center.svg', __('Right Center', 'zoooom')),
+                    'left_top' => array('/images/type_zoom_window_left_top.svg', __('Left Top', 'zoooom')),
+                    'left_bottom' => array('/images/type_zoom_window_left_bottom.svg', __('Left Bottom', 'zoooom')),
+                    'left_center' => array('/images/type_zoom_window_left_center.svg', __('Left Center', 'zoooom')),
+                ),
+                'pro' => true,
+                'value' => '',
+                'disabled' => true,
+                'input_form' => 'buttons',
+            ),
+            'mousewheelZoom' => array(
+                'label' => __('Mousewheel Zoom', 'zoooom'),
+                'value' => '',
+                'pro' => true,
+                'input_form' => 'checkbox',
+            ),
+            'customText' => array(
+                'label' => __('Text on the image', 'zoooom'),
+                'value' => __('', 'zoooom'),
+                'input_form' => 'input_text',
+                'pro' => true,
+            ),
+            'customTextSize' => array(
+                'label' => __('Text Size', 'zoooom'),
+                'post_input' => 'px',
+                'value' => '',
+                'input_form' => 'input_text',
+                'pro' => true,
+            ),
+            'customTextColor' => array(
+                'label' => __('Text Color', 'zoooom'),
+                'value' => '',
+                'input_form' => 'input_color',
+                'pro' => true,
+            ),            
+            'customTextAlign' => array(
+                'label' => __('Text Align', 'zoooom'),
+                'values' => array(
+                    'top_left' => array('/images/text_align_top_left.svg', __('Top Left', 'zoooom' ) ),
+                    'top_center' => array('/images/text_align_top_center.svg', __('Top Center', 'zoooom' ) ),
+                    'top_right' => array('/images/text_align_top_right.svg', __('Top Right', 'zoooom' ) ),
+                    'bottom_left' => array('/images/text_align_bottom_left.svg', __('Bottom Left', 'zoooom' ) ),
+                    'bottom_center' => array('/images/text_align_bottom_center.svg', __('Bottom Center', 'zoooom' ) ),
+                    'bottom_right' => array('/images/text_align_bottom_right.svg', __('Bottom Right', 'zoooom' ) ),
+                ),
+                'value' => '',
+                'input_form' => 'buttons',
+                'pro' => true,
+            ),
+
 
         );
+
+        $settings = array_merge( $settings, $pro_fields );
+
         if ( isset( $settings[$id] ) ) {
             $settings[$id]['name'] = $id;
             return $settings[$id];

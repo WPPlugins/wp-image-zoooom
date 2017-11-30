@@ -13,9 +13,51 @@ class ImageZoooom_Warnings {
      * Constructor
      */
     public function __construct() {
+
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+        } 
+
         $this->check_jetpack();
         add_action( 'wp_ajax_iz_dismiss', array( $this, 'notice_dismiss' ) );
+
+        $this->check_avada();
     }
+
+    /**
+     * Check if the Avada theme is active
+     */
+    function check_avada() {
+        if ( get_template() != 'Avada' ) return false;
+
+
+        if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) return false;
+
+        $option = get_option( 'iz_dismiss_avada', '' );
+
+        if ( !empty( $option ) ) {
+            return;
+        }
+
+        add_action( 'admin_notices', array( $this, 'check_avada_notice' ) );
+
+    }
+
+
+    /**
+     * Show a warning about the Avada theme 
+     */
+    function check_avada_notice() {
+        $id = 'iz_dismiss_avada';
+        $class = 'notice notice-warning is-dismissible';
+        $message = __( 'The WP Image Zoom plugin <b>will not work</b> on the WooCommerce products gallery with the Avada theme. The Avada theme changes entirely the default WooCommerce gallery with the <a href="https://woocommerce.com/flexslider/" target="_blank">Flexslider gallery</a> and the zoom plugin does not support the Flexslider gallery. Please check the <a href="https://www.silkypress.com/wp-image-zoom-plugin/" target="_blank">PRO version</a> of the plugin for compatibility with the Flexslider gallery.', 'zoooom' );
+
+        printf( '<div class="%1$s" id="%2$s"><p>%3$s</p></div>', $class, $id, $message );
+
+        $this->dismiss_js( $id );
+
+    }
+
 
     /**
      * Check if Jetpack Photon module is active

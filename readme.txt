@@ -5,8 +5,8 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana
 Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
-Tested up to: 4.5.2
-Stable tag: 1.2.9 
+Tested up to: 4.6
+Stable tag: 1.3.0 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,7 +34,7 @@ Allow your visitors to see the details of your images. Improve the user experien
 = Notes =
 
 * This plugin is provided "as-is"; within the scope of WordPress. We will update this plugin to remain secure, and to follow WP coding standards.
-* If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](https://www.silkypress.com/).
+* If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](https://www.silkypress.com/wp-image-zoom-plugin/).
 
 = Why should you upgrade to WP Image Zoom Pro? =
 
@@ -98,13 +98,15 @@ When you add a CSS class called 'zoooom' to any image, the zoom will be applied 
 We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugins/unveil-lazy-load/) and [WP images lazy loading](https://wordpress.org/plugins/wp-images-lazy-loading/) plugins. You also have to enable the "Compatible with LazyLoad" checkbox in the general settings.
 
 
-= Known Incompatibilities? =
+= Known Incompatibilities =
 
 * **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
 
 * The zoom doesn't work well with **Image Carousel** on **Avada** theme. You cannot use the zoom and the carousel on the same page.
 
 * The zoom doesn't work at all with the **WooCommerce Dynamic Gallery** plugin. 
+
+* The zoom will not work with the WooCommerce gallery on the **Avada** theme. The Avada theme changes entirely the default WooCommerce gallery with the [Flexslider gallery](https://woocommerce.com/flexslider/) and the zoom plugin does not support the Flexslider gallery. Please check the [PRO version](https://www.silkypress.com/wp-image-zoom-plugin/) of the plugin for compatibility with the Flexslider gallery. 
 
 = Credits =
 
@@ -128,6 +130,11 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 7. Apply the zoom from Visual Composer, the Single Image element
 
 == Changelog ==
+
+= 1.3.0 =
+* Fix: PHP Notice when adding two arrays without checking first the variable type
+* Fix: add the attachment-shop_single and attachment-thumbnail classes to the WooCommerce product images if these are missing
+* Added grayed out fields as in the PRO version
 
 = 1.2.9 =
 * Fix: if the full image isn't present in the srcset, add it

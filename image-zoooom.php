@@ -3,7 +3,7 @@
  * Plugin Name: WP Image Zoom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.2.9
+ * Version: 1.3.0
  * Author: Diana Burduja
  * Author URI: https://www.silkypress.com
  * License: GPL2
@@ -24,7 +24,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.2.9';
+    public $version = '1.3.0';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -91,13 +91,15 @@ final class ImageZoooom {
 
         add_filter( 'woocommerce_single_product_image_html', array( $this, 'remove_prettyPhoto' ) );
         add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'remove_prettyPhoto' ) );
+//        add_filter( 'single_product_large_thumbnail_size', array( $this, 'single_product_large_thumbnail_size'), 40 );
+//        add_filter( 'single_product_small_thumbnail_size', array( $this, 'single_product_small_thumbnail_size'), 40 );
 
         add_filter( 'the_content', array( $this, 'find_bigger_image' ), 40 );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'wp_enqueue_scripts' ) );
         add_action( 'wp_head', array( $this, 'theme_bridge_compatibility' ) );
 
-        add_filter( 'wp_calculate_image_srcset', array( $this, 'wp_calculate_image_srcset' ), 10, 5  );
+        add_filter( 'wp_calculate_image_srcset', array( $this, 'wp_calculate_image_srcset' ), 40, 5  );
     }
 
     /**
@@ -107,17 +109,19 @@ final class ImageZoooom {
         if ( ! isset( $image_meta['width'] ) ) {
             return $sources;
         }
+        if ( ! is_array( $sources ) ) {
+            $sources = array();
+        }
         if ( isset( $sources[ $image_meta['width'] ] ) ) {
             return $sources;
         }
         $url = str_replace( wp_basename( $image_src ), wp_basename( $image_meta['file'] ), $image_src );
-        $full = array( 
-            $image_meta['width'] => array(
+        $sources[$image_meta['width']] = array(
                 'url' => $url, 
                 'descriptor' => 'w',
                 'value' => $image_meta['width'], 
-        ) );
-        return $sources + $full;
+        );
+        return $sources;
     } 
 
     /**
@@ -126,36 +130,51 @@ final class ImageZoooom {
     function js_composer() {
         if ( ! defined( 'WPB_VC_VERSION' ) ) return false;
         $param = WPBMap::getParam( 'vc_single_image', 'style' );
-        $param['value'][__( 'WP Image Zoooom', 'zoooom' )] = 'zoooom';
-        vc_update_shortcode_param( 'vc_single_image', $param );
+        if ( is_array( $param ) ) {
+            $param['value'][__( 'WP Image Zoooom', 'zoooom' )] = 'zoooom';
+            vc_update_shortcode_param( 'vc_single_image', $param );
+        }
     }
 
     /**
      * Add data-thumbnail-src to the main product image 
      */
     function woocommerce_single_product_image_html( $content ) {
+        if ( !strstr( $content, 'attachment-shop_single' ) ) {
+            $content = preg_replace('/ class="([^"]+)" alt="/i', ' class="attachment-shop_single $1" alt="', $content);
+        }
         $thumbnail = wp_get_attachment_image_src( get_post_thumbnail_id(), 'shop_thumbnail' );
 
         if ( ! isset( $thumbnail[0] ) ) return $content;
 
         $thumbnail_data = ' data-thumbnail-src="'.$thumbnail[0].'"';
 
-        return str_replace( ' title="', $thumbnail_data . ' title="', $content );
+        $content = str_replace( ' title="', $thumbnail_data . ' title="', $content );
+
+        return $content;
     }
 
     /**
      * Force the WooCommerce to use the "src" attribute
      */
     function woocommerce_single_product_image_thumbnail_html( $content ) {
+        $content = str_replace('class="attachment-shop_single size-shop_single"', 'class="attachment-shop_thumbnail size-shop_thumbnail"', $content);
+
+        if ( !strstr( $content, 'attachment-shop_thumbnail' ) ) {
+            $content = str_replace(' class="', ' class="attachment-shop_thumbnail ', $content);
+        }
+
+        if ( strstr( $content, 'attachment-shop_single' ) ) {
+            $content = str_replace('attachment-shop_single', '', $content);
+        }
         return $content;
-//        return preg_replace( '@ srcset="(.*?)"@', '', $content );
     }
 
     /**
      * Remove the lightbox
      */
     function remove_prettyPhoto( $content ) {
-        $replace = array( 'data-rel="prettyPhoto"', 'data-rel="lightbox"', 'data-rel="prettyPhoto[product-gallery]"', 'data-rel="lightbox[product-gallery]"'); 
+        $replace = array( 'data-rel="prettyPhoto"', 'data-rel="lightbox"', 'data-rel="prettyPhoto[product-gallery]"', 'data-rel="lightbox[product-gallery]"', 'data-rel="prettyPhoto[]"'); 
 
         return str_replace( $replace, 'data-rel="zoomImage"', $content );
     }
@@ -401,3 +420,8 @@ function wp_image_zoooom_plugin_action_links( $links ) {
 }
 add_filter( 'plugin_action_links_' . plugin_basename(__FILE__),                                  'wp_image_zoooom_plugin_action_links' );
 
+if ( ! function_exists( 'x_disable_wp_image_srcset' ) ) :
+function x_disable_wp_image_srcset() {
+    return true;
+}
+endif;

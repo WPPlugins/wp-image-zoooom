@@ -15,7 +15,13 @@ if ( $settings == false ) {
 
 $messages = $iz_admin->show_messages();
 
+include_once( 'premium-tooltips.php' );
+
 ?>
+<style type="text/css">
+    .form-group { display:flex; align-items: center; }
+    .control-label{ height: auto; }
+</style>
 
 <div class="wrap">
 
@@ -47,10 +53,14 @@ $messages = $iz_admin->show_messages();
 <form class="form-horizontal" method="post" action="" id="form_settings">
 
         <?php
+            $iz_forms_helper->label_class = 'col-sm-6 control-label';
 
-        foreach ( array('enable_woocommerce', 'woo_cat', 'enable_mobile', 'force_lazyload' ) as $_field ) {
+        foreach ( array('enable_woocommerce', 'woo_cat', 'enable_mobile', 'remove_lightbox_thumbnails', 'remove_lightbox', 'force_lazyload', 'force_attachments', 'flexslider', 'huge_it_gallery' ) as $_field ) {
             $this_settings = $iz_admin->get_settings( $_field);
-            $this_settings['value'] = $settings[$_field];
+            $this_settings['value'] = '';
+            if ( isset( $settings[$_field] ) ) {
+                $this_settings['value'] = $settings[$_field];
+            }
             $iz_forms_helper->input($this_settings['input_form'], $this_settings); 
         }
         

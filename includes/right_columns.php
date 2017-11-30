@@ -20,7 +20,7 @@
 '); ?></li>
             <li><span class="dashicons dashicons-yes"></span><?php _e('Custom Theme Support'); ?></li>
             </ul>
-            <a href="https://www.silkypress.com/" target="_blank" class="button-primary" rel="noreferrer"><?php _e('WP Image Zoooom Pro'); ?></a>
+            <a href="https://www.silkypress.com/wp-image-zoom-plugin/" target="_blank" class="button-primary" rel="noreferrer"><?php _e('WP Image Zoooom Pro'); ?></a>
         </div> 
     </div>   
     

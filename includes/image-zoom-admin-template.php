@@ -14,6 +14,9 @@ if ( $settings == false ) {
 }
 $messages = $iz_admin->show_messages();
 
+
+include_once( 'premium-tooltips.php' );
+
 ?>
 
 <div class="wrap">
@@ -86,15 +89,21 @@ $messages = $iz_admin->show_messages();
         <li class="" id="tab_zoom_window">
         <a href="#zoom_window_settings" data-toggle="tab" aria-expanded="false"><?php _e('Zoom Window'); ?></a>
         </li>
+        <li class="" id="tab_custom_text">
+        <a href="#custom_text" data-toggle="tab" aria-expanded="false"><?php _e('Custom Text'); ?></a>
+        </li>
     </ul>
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="general_settings">
         <?php
 
-        foreach ( array('cursorType', 'zwEasing' ) as $_field ) {
+        foreach ( array('cursorType', 'zwEasing', 'onClick', 'ratio' ) as $_field ) {
             $this_settings = $iz_admin->get_settings( $_field);
-            $this_settings['value'] = $settings[$_field];
+            $this_settings['value'] = '';
+            if ( isset( $settings[$_field] ) ) {
+                $this_settings['value'] = $settings[$_field];
+            }
             $iz_forms_helper->input($this_settings['input_form'], $this_settings); 
         }
         ?> 
@@ -105,6 +114,8 @@ $messages = $iz_admin->show_messages();
 
         $fields = array(
             'lensSize',
+            'lensColour',
+            'lensOverlay',
             'borderThickness',
             'borderColor',
             'lensFade',
@@ -115,7 +126,10 @@ $messages = $iz_admin->show_messages();
 
         foreach ( $fields as $_field ) {
             $this_settings = $iz_admin->get_settings( $_field);
-            $this_settings['value'] = $settings[$_field];
+            $this_settings['value'] = '';
+            if ( isset( $settings[$_field] ) ) {
+                $this_settings['value'] = $settings[$_field];
+            }
             $iz_forms_helper->input($this_settings['input_form'], $this_settings); 
         }
 
@@ -128,22 +142,52 @@ $messages = $iz_admin->show_messages();
         $fields = array(
             'zwWidth',
             'zwHeight',
+            'zwResponsive',
+            'zwResponsiveThreshold',
+            'zwPositioning',
             'zwPadding',
             'zwBorderThickness',
             'zwBorderColor',
             'zwShadow',
             'zwBorderRadius',
+            'mousewheelZoom',
             'zwFade',
         );
 
         foreach ( $fields as $_field ) {
             $this_settings = $iz_admin->get_settings( $_field);
-            $this_settings['value'] = $settings[$_field];
+            $this_settings['value'] = '';
+            if ( isset( $settings[$_field] ) ) {
+                $this_settings['value'] = $settings[$_field];
+            }
             $iz_forms_helper->input($this_settings['input_form'], $this_settings); 
         }
 
        ?>
     </div>
+
+    <div class="tab-pane fade" id="custom_text">
+        <?php
+
+        $fields = array(
+            'customText',
+            'customTextSize',
+            'customTextColor',
+            'customTextAlign',
+        );
+
+        foreach ( $fields as $_field ) {
+            $this_settings = $iz_admin->get_settings( $_field);
+            $this_settings['value'] = '';
+            if ( isset( $settings[$_field] ) ) {
+                $this_settings['value'] = $settings[$_field];
+            }
+            $iz_forms_helper->input($this_settings['input_form'], $this_settings); 
+        }
+
+       ?>
+    </div>
+
 </div><!-- close "tab-content" -->
 
 
