@@ -6,7 +6,7 @@ Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
 Tested up to: 4.3.1
-Stable tag: 1.2.1 
+Stable tag: 1.2.2 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,9 @@ OR...
 = Does it work with W3 Total Cache? =
 Yes
 
+= It display the zoom lens, but the picture is not enlarged =
+In order for the zoom to work you have to upload a bigger picture than the one presented on the website. This is how all the zoom plugins work, there is no workaround to that.
+
 = How to zoom an image without the buton in the editor? =
 When you add a CSS class called 'zoooom' to any image, the zoom will be applied on that particular image. Remember that the zooming works only when the displayed image is smaller than the loaded image (i.e. the image is shrinked with "width" and "height" attributes).
 
@@ -100,6 +103,10 @@ When you add a CSS class called 'zoooom' to any image, the zoom will be applied 
 6. WooCommerce product page with the Round Lens applied on the featured image
 
 == Changelog ==
+
+= 1.2.2 =
+* 11/06/2015
+* Fix: 'Force to work on woocommerce' also on JPEG files 
 
 = 1.2.1 =
 * 10/20/2015
