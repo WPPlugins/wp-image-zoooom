@@ -6,7 +6,7 @@ Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
 Tested up to: 4.4.2
-Stable tag: 1.2.6 
+Stable tag: 1.2.7 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,6 +122,10 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 7. Apply the zoom from Visual Composer, the Single Image element
 
 == Changelog ==
+
+= 1.2.7 =
+* 04/11/2016
+* Feature: add TinyMCE button to the LearnDash post types
 
 = 1.2.6 = 
 * 02/14/2016

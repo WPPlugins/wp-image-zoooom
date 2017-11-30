@@ -3,7 +3,7 @@
  * Plugin Name: WP WooCommerce Image Zoom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.2.6
+ * Version: 1.2.7
  * Author: Diana Burduja
  * Author URI: http://www.silkypress.com
  * License: GPL2

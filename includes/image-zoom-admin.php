@@ -517,7 +517,15 @@ class ImageZoooom_Admin {
         if ( !current_user_can('edit_posts') && !current_user_can('edit_pages') ) {
             return;
         }
-        if( ! in_array( $typenow, array( 'post', 'page' ) ) )
+
+        $allowed_types = array( 'post', 'page' );
+
+        if ( defined('LEARNDASH_VERSION') ) {
+            $learndash_types = array( 'sfwd-courses', 'sfwd-lessons', 'sfwd-topic', 'sfwd-quiz', 'sfwd-certificates', 'sfwd-assignment'); 
+            $allowed_types = array_merge( $allowed_types, $learndash_types );
+
+        }
+        if( ! in_array( $typenow, $allowed_types ) )
             return;
 
         if ( isset( $_GET['page'] ) && $_GET['page'] == 'wplister-templates' ) 
