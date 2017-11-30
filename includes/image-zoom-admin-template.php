@@ -134,7 +134,6 @@ $messages = $iz_admin->show_messages();
             'zwBorderColor',
             'zwShadow',
             'zwBorderRadius',
-            'mousewheelZoom',
             'zwFade',
         );
 

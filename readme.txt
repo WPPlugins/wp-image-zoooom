@@ -1,12 +1,12 @@
 === WP Image Zoooom ===
-Created: 03/07/2015
+Created: 21/11/2015
 Contributors: diana_burduja
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana.burduja@gmail.com&lc=AT&item_name=Diana%20Burduja&item_number=WP%2dImage%2dZoooom%2dplugin&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted
 Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
-Tested up to: 4.3.1
-Stable tag: 1.2.2 
+Tested up to: 4.4
+Stable tag: 1.2.3 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -36,19 +36,22 @@ Allow your visitors to see the details of your images. Improve the user experien
 
 = Why should you upgrade to WP Image Zoooom Pro? =
 
-* It works with WooCommerce variations
-* You can place a text on the image like a watermark
-* You can choose the zoom window position (left or right from the image)
+* Works with WooCommerce variations
 * Works with Portfolio images
 * Works with Easy Digital Downloads featured images
 * Works with MarketPress - WordPress eCommerce
+* Responsive (the zoom window will fit to the browser width)
+* Mousewheel Zoom
+* You can place a text on the image like a watermark
+* You can choose the zoom window position (left or right from the image)
+* You can use on more than one image on the same page
 * Custom theme support
 
 == Installation ==
 
 * From the WP admin panel, click "Plugins" -> "Add new".
-* In the browser input box, type "WP Edit".
-* Select the "WP Edit" plugin (authored by "josh401"), and click "Install".
+* In the browser input box, type "WP Image Zoooom".
+* Select the "WP Image Zoooom" plugin and click "Install".
 * Activate the plugin.
 
 OR...
@@ -65,8 +68,8 @@ OR...
 * Extract the .zip file to a location on your computer.
 * Use either FTP or your hosts cPanel to gain access to your website file directories.
 * Browse to the `wp-content/plugins` directory.
-* Upload the extracted `wp_edit` folder to this directory location.
-* Open the WP admin panel.. click the "Plugins" page.. and click "Activate" under the newly added "WP Edit" plugin.
+* Upload the extracted `wp-image-zoooom` folder to this directory location.
+* Open the WP admin panel.. click the "Plugins" page.. and click "Activate" under the newly added "WP Image Zoooom" plugin.
 
 == Frequently Asked Questions ==
 
@@ -76,7 +79,10 @@ Yes
 = It display the zoom lens, but the picture is not enlarged =
 In order for the zoom to work you have to upload a bigger picture than the one presented on the website. This is how all the zoom plugins work, there is no workaround to that.
 
-= How to zoom an image without the buton in the editor? =
+= The zoom window is about 1cm lower than the zoom window =
+This is an effect caused by the WordPres Admin Bar. Try logging out and check the zoom again.
+
+= How to zoom an image without the button in the editor? =
 When you add a CSS class called 'zoooom' to any image, the zoom will be applied on that particular image. Remember that the zooming works only when the displayed image is smaller than the loaded image (i.e. the image is shrinked with "width" and "height" attributes).
 
 = Known Incompatibilities? =
@@ -103,6 +109,12 @@ When you add a CSS class called 'zoooom' to any image, the zoom will be applied 
 6. WooCommerce product page with the Round Lens applied on the featured image
 
 == Changelog ==
+
+= 1.2.3 = 
+* Fix: The tooltips for checkboxes were not working
+* Fix: 'Distance from the Main Image' was not having an effect on the frontend
+* Fix: removed the mousewheel zoom as it was not working
+* Fix: TinyMCE in the WP-Lister Templates was not working
 
 = 1.2.2 =
 * 11/06/2015

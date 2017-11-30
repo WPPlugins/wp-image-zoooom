@@ -50,7 +50,7 @@ class ImageZoooom_Admin {
             wp_register_script( 'bootstrap', $iz->plugins_url( '/assets/js/bootstrap.3.2.0.min.js' ), array( 'jquery' ), $iz->version, true  );
             wp_register_script( 'image_zoooom', $iz->plugins_url( '/assets/js/jquery.image_zoom.js' ), array( 'jquery' ), $iz->version, true );
             if ( !isset($_GET['tab']) || $_GET['tab'] == 'settings' ) {
-                wp_register_script( 'zoooom-settings', $iz->plugins_url( '/assets/js/image_zoom.settings.js' ), array( 'image_zoooom' ), $iz->version, true );
+                wp_register_script( 'zoooom-settings', $iz->plugins_url( '/assets/js/image_zoom.settings.free.js' ), array( 'image_zoooom' ), $iz->version, true );
             }
         } else {
 //          wp_register_script( 'bootstrap', $iz->plugins_url( '/assets/js/bootstrap.min.js' ), array( 'jquery' ), $iz->version, true  );
@@ -198,12 +198,6 @@ class ImageZoooom_Admin {
                 'value' => 0,
                 'input_form' => 'input_text',
             ),
-            'mousewheelZoom' => array(
-                'label' => __('Mousewheel Zoom', 'zoooom'),
-                'value' => true,
-                'description' => __('When using the mousewheel, the zoomed level of the image will change', 'zoooom'),
-                'input_form' => 'checkbox',
-            ),
             'zwFade' => array(
                 'label' => __('Fade Time', 'zoooom'),
                 'post_input' => 'sec',
@@ -317,6 +311,7 @@ class ImageZoooom_Admin {
                $options[] = 'cursor          : "' .$settings['cursorType'].'"';
                $options[] = 'zoomWindowWidth : "' .$settings['zwWidth'].'"';
                $options[] = 'zoomWindowHeight: "' .$settings['zwHeight'].'"';
+               $options[] = 'zoomWindowOffsetx: "' .$settings['zwPadding'].'"';
                $options[] = 'borderSize      : "' .$settings['zwBorderThickness'].'"';
                $options[] = 'borderColour    : "' .$settings['zwBorderColor'].'"';
                $options[] = 'zoomWindowShadow : "' .$settings['zwShadow'].'"';
@@ -324,7 +319,6 @@ class ImageZoooom_Admin {
                $options[] = 'lensFadeOut     : "' .$settings['lensFade'].'"';
                $options[] = 'zoomWindowFadeIn  :"' .$settings['zwFade'].'"';
                $options[] = 'zoomWindowFadeOut :"' .$settings['zwFade'].'"';
-               $options[] = 'scrollzoom      : "' .$settings['mousewheelZoom'].'"';
                $options[] = 'easingAmount  : "'.$settings['zwEasing'].'"';
                 if ( $settings['tint'] == true ) {
                     $options[] = 'tint     : true';
@@ -370,11 +364,11 @@ class ImageZoooom_Admin {
         $new_settings['tintOpacity'] = $this->validateRange('tintOpacity', $new_settings['tintOpacity'], 'float', 0, 1);
         $new_settings['zwWidth'] = $this->validateRange('zwWidth', $new_settings['zwWidth'], 'int', 0, 2000);
         $new_settings['zwHeight'] = $this->validateRange('zwHeight', $new_settings['zwHeight'], 'int', 0, 2000);
+        $new_settings['zwPadding'] = $this->validateRange('zwPadding', $new_settings['zwPadding'], 'int', 0, 200 );
         $new_settings['zwBorderThickness'] = $this->validateRange('zwBorderThickness', $new_settings['zwBorderThickness'], 'int', 0, 200);
         $new_settings['zwBorderRadius'] = $this->validateRange('zwBorderRadius', $new_settings['zwBorderRadius'], 'int', 0, 500);
         $new_settings['zwShadow'] = $this->validateRange('zwShadow', $new_settings['zwShadow'], 'int', 0, 500);
         $new_settings['zwFade'] = $this->validateRange('zwFade', $new_settings['zwFade'], 'float', 0, 10);
-        $new_settings['mousewheelZoom'] = $this->validateCheckbox('mousewheelZoom', $new_settings['mousewheelZoom']);
 
         return $new_settings; 
     }
@@ -515,6 +509,9 @@ class ImageZoooom_Admin {
             return;
         }
         if( ! in_array( $typenow, array( 'post', 'page' ) ) )
+            return;
+
+        if ( isset( $_GET['page'] ) && $_GET['page'] == 'wplister-templates' ) 
             return;
 
         if ( get_user_option('rich_editing') != 'true') 

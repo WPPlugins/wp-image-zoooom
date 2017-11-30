@@ -80,7 +80,7 @@ class ImageZoooom_FormsHelper {
         ?>
             <div class="form-group">
             <label for="<?= $args['name'] ?>" class="<?= $this->label_class ?>"><?= $args['label'] ?></label>
-                  <div class="checkbox">
+                  <div class="input-group">
                     <label>
                     <input type="checkbox" id="<?= $args['name'] ?>" name="<?= $args['name'] ?>" <?= ($args['value'] == true) ? 'checked=""' : '' ?> />
                     </label>
