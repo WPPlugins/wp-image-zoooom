@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: WP WooCommerce Image Zoom
+ * Plugin Name: WP Image Zoom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.2.7
+ * Version: 1.2.9
  * Author: Diana Burduja
  * Author URI: http://www.silkypress.com
  * License: GPL2
@@ -24,7 +24,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.2.6';
+    public $version = '1.2.9';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -85,18 +85,39 @@ final class ImageZoooom {
         if ( isset($general['enable_mobile']) && empty($general['enable_mobile']) && wp_is_mobile() )
             return false;
 
-        if ( isset($general['force_woocommerce']) && $general['force_woocommerce'] == 1 ) {
-            add_filter( 'woocommerce_single_product_image_html', array( $this, 'woocommerce_single_product_image_html' ) );
-            add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'woocommerce_single_product_image_thumbnail_html' ) );
-        }
+        add_filter( 'woocommerce_single_product_image_html', array( $this, 'woocommerce_single_product_image_html' ) );
+        add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'woocommerce_single_product_image_thumbnail_html' ) );
 
         add_filter( 'woocommerce_single_product_image_html', array( $this, 'remove_prettyPhoto' ) );
         add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'remove_prettyPhoto' ) );
 
+        add_filter( 'the_content', array( $this, 'find_bigger_image' ), 40 );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'wp_enqueue_scripts' ) );
         add_action( 'wp_head', array( $this, 'show_js_settings' ) );
+
+        add_filter( 'wp_calculate_image_srcset', array( $this, 'wp_calculate_image_srcset' ), 10, 5  );
     }
+
+    /**
+     * If the full image isn't in the srcset, then add it
+     */
+    function wp_calculate_image_srcset($sources, $size_array, $image_src, $image_meta, $attachment_id ) {
+        if ( ! isset( $image_meta['width'] ) ) {
+            return $sources;
+        }
+        if ( isset( $sources[ $image_meta['width'] ] ) ) {
+            return $sources;
+        }
+        $url = str_replace( wp_basename( $image_src ), wp_basename( $image_meta['file'] ), $image_src );
+        $full = array( 
+            $image_meta['width'] => array(
+                'url' => $url, 
+                'descriptor' => 'w',
+                'value' => $image_meta['width'], 
+        ) );
+        return $sources + $full;
+    } 
 
     /**
      * Add zoom option in the vc_single_image shortcode in Visual Composer
@@ -109,18 +130,24 @@ final class ImageZoooom {
     }
 
     /**
-     * Force the WooCommerce large image to be loaded
+     * Add data-thumbnail-src to the main product image 
      */
     function woocommerce_single_product_image_html( $content ) {
-        $content = preg_replace('@(-[0-9]+x[0-9]+).(jpg|jpeg|png|gif)@', '.$2', $content);
-        return preg_replace( '@ srcset="(.*?)"@', '', $content );
+        $thumbnail = wp_get_attachment_image_src( get_post_thumbnail_id(), 'shop_thumbnail' );
+
+        if ( ! isset( $thumbnail[0] ) ) return $content;
+
+        $thumbnail_data = ' data-thumbnail-src="'.$thumbnail[0].'"';
+
+        return str_replace( ' title="', $thumbnail_data . ' title="', $content );
     }
 
     /**
      * Force the WooCommerce to use the "src" attribute
      */
     function woocommerce_single_product_image_thumbnail_html( $content ) {
-        return preg_replace( '@ srcset="(.*?)"@', '', $content );
+        return $content;
+//        return preg_replace( '@ srcset="(.*?)"@', '', $content );
     }
 
     /**
@@ -130,6 +157,56 @@ final class ImageZoooom {
         $replace = array( 'data-rel="prettyPhoto"', 'data-rel="lightbox"', 'data-rel="prettyPhoto[product-gallery]"', 'data-rel="lightbox[product-gallery]"'); 
 
         return str_replace( $replace, 'data-rel="zoomImage"', $content );
+    }
+
+
+    /**
+     * Find bigger image if class="zoooom" and there is no srcset
+     *
+     * Note: the srcset is not be set if for some reason 
+     *      the _wp_attachment_metadata for the image is not present
+     */
+    function find_bigger_image( $content ) {
+        if ( ! preg_match_all( '/<img [^>]+>/', $content, $matches ) ) {
+            return $content;
+        }
+
+        foreach( $matches[0] as $image ) {
+            // the image has to have the class "zoooom"
+            if ( false === strpos( $image, 'zoooom' ) ) {
+                continue;
+            }
+            // the image was tagged to skip this step
+            if ( false !== strpos( $image, 'skip-data-zoom-image' ) ) {
+                continue;
+            }
+            // the image does not have the srcset
+            if ( false !== strpos( $image, ' srcset=' ) ) {
+                continue;
+            }
+            // the image has an "-300x400.jpg" type ending
+            if ( false === preg_match( '@(-[0-9]+x[0-9]+).(jpg|png|gif)@', $image) ) {
+                continue;
+            }
+
+            // link the full-sized image to the data-zoom-image attribute
+            $full_image = preg_replace( '@^(.*) src="(.*)(-[0-9]+x[0-9]+).(jpg|png|gif)"(.*)$@',   '$2.$4', $image );
+            $full_image_attr = ' data-zoom-image="' . $full_image . '"'; 
+            $full_image_img = str_replace(' src=', $full_image_attr. ' src=', $image);
+            $content = str_replace( $image, $full_image_img, $content);
+        }
+
+        return $content;
+    }
+
+
+    /**
+     * Theme Bridge compatibility
+     */
+    function theme_bridge_compatibility() {
+        if ( get_template() != 'bridge' ) return false;
+
+        echo '<style type="text/css"> .wrapper { z-index: 40 !important; } </style>' . PHP_EOL;
     }
 
 
@@ -199,25 +276,71 @@ final class ImageZoooom {
 
                 $("a[data-rel^='zoomImage']").each(function(index){
                     $(this).click(function(event){
-                        event.preventDefault();
-                        var main_image = $(".attachment-shop_single");
-                        var old_src = main_image.attr('src');
-                        var new_source = $(this).attr('href');
-                        main_image.attr('src', new_source); 
-                        main_image.parent().attr('href', new_source);
-                        main_image.image_zoom(options);
-                        $(this).find('img').attr('src', old_src);
-                        $(this).attr('href', old_src);
+                        // If there are more than one WooCommerce gallery, exchange the thumbnail with the closest .attachment-shop_single
+                        var obj1 = $(".attachment-shop_single");
+                        if ( obj1.length > 1 ) {
+                            var obj1 = $(this).closest('.images').find( $(".attachment-shop_single") );
+                        }
+                        var obj2 = $(this).find("img");
 
-                        $(".zoomContainer").remove();
-                        $(".attachment-shop_single").image_zoom(options);
+                        event.preventDefault();
+
+                        if ( obj2.hasClass('attachment-shop_single') === false ) {
+
+                            // Remove the srcset and sizes
+                            obj1.removeAttr('srcset').removeAttr('sizes');
+                            obj2.removeAttr('srcset').removeAttr('sizes');
+
+                            var thumb_src = obj2.attr('src');
+
+                            // Exchange the attributes
+                            $.each(['alt', 'title'], function(key,attr) {
+                                var temp;
+                                if ( obj1.attr( attr ) ) temp = obj1.attr( attr ); 
+                                if ( obj2.attr( attr ) ) {
+                                    obj1.attr(attr, obj2.attr(attr) );
+                                } else {
+                                    obj1.removeAttr( attr );
+                                }
+                                if ( temp && temp.length > 0 ) {
+                                    obj2.attr(attr, temp);
+                                } else {
+                                    obj2.removeAttr( attr );
+                                }
+                            });
+
+                            // Exchange the link sources
+                            var temp;
+                            temp = obj2.parent().attr('href');
+                            obj2.parent().attr('href', obj1.parent().attr('href'));
+                            obj1.parent().attr('href', temp );
+
+                            // Set the obj1.src = the link source
+                            obj1.attr('src', temp ); 
+
+                            // Set the obj2.src = data-thumbnail-src
+                            if ( obj1.data('thumbnail-src') ) {
+                                obj2.attr( 'src', obj1.attr('data-thumbnail-src'));
+                            }
+
+                            // Set the obj1.data-thumbnail-src
+                            obj1.attr('data-thumbnail-src', thumb_src ); 
+
+                            // Remove the old zoom and reactive the new zoom
+                            $(".zoomContainer").remove();
+                            $(".attachment-shop_single").image_zoom(options);
+                        }
+
+                    });
                 });
-                });
+
                 <?php endif; ?>
             });
             /* ]]> */
         </script>
         <?php
+
+        $this->theme_bridge_compatibility();
     }
 
     /**
@@ -271,8 +394,7 @@ final class ImageZoooom {
         if ( !isset( $general['enable_mobile'] ) )
             $general['enable_mobile'] = false;
 
-        if ( !isset( $general['force_woocommerce'] ) )
-            $general['force_woocommerce'] = true;
+        $general['force_woocommerce'] = false;
 
         if ( !isset( $general['woo_cat'] ) )
             $general['woo_cat'] = false;

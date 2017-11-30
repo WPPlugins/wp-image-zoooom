@@ -1,12 +1,12 @@
-=== WP WooCommerce Image Zoom ===
+=== WP Image Zoom ===
 Created: 21/11/2015
 Contributors: diana_burduja
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana.burduja@gmail.com&lc=AT&item_name=Diana%20Burduja&item_number=WP%2dImage%2dZoooom%2dplugin&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted
 Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
-Tested up to: 4.4.2
-Stable tag: 1.2.7 
+Tested up to: 4.5.2
+Stable tag: 1.2.9 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Awesome image zoom plugin for images in posts/pages and for WooCommerce products
 
 = Description =
 
-Are you looking for a robust, modern and very configurable image zoom plugin? WP WooCommerce Image Zoom will allow you easily to create a magnifying glass on your images, all from a very intuitive WP admin interface.
+Are you looking for a robust, modern and very configurable image zoom plugin? WP Image Zoom will allow you easily to create a magnifying glass on your images, all from a very intuitive WP admin interface.
 
 Allow your visitors to see the details of your images. Improve the user experience. Improve your revenue.
 
@@ -36,7 +36,7 @@ Allow your visitors to see the details of your images. Improve the user experien
 * This plugin is provided "as-is"; within the scope of WordPress. We will update this plugin to remain secure, and to follow WP coding standards.
 * If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](http://www.silkypress.com/).
 
-= Why should you upgrade to WP WooCommerce Image Zoom Pro? =
+= Why should you upgrade to WP Image Zoom Pro? =
 
 * Works with WooCommerce variations
 * Works with Portfolio images
@@ -82,10 +82,14 @@ Yes
 You can apply the zoom on the Single Image element from Visual Composer. See the following [screenshot](https://s.w.org/plugins/wp-image-zoooom/screenshot-7.jpg).
 
 = It display the zoom lens, but the picture is not enlarged =
-In order for the zoom to work you have to upload a bigger picture than the one presented on the website. This is how all the zoom plugins work, there is no workaround to that.
+In order for the zoom to work you have to upload a bigger picture than the one presented on the website. For more control over the zoom level you can try upgrading to the PRO version. There you can set the zoom level to 2x or 3x the size of the presented picture.
+
+In case you did upload a bigger picture and the zoom still isn't working, you might try to deactivate the Jetpack Photon module. The module resizes the image and interferes with the zoom.
 
 = The zoom window is about 1cm lower than the zoom window =
 This is an effect caused by the WordPres Admin Bar. Try logging out and check the zoom again.
+
+Another cause could be the "CSS Animation" settings within Visual Composer. If you want to keep the animation effect and still have the zoom, I recommend you upgrade to the WP Image Zooom PRO, as there the zoom window is totally differently constructed and the animation doesn't affect the zoom.
 
 = How to zoom an image without the button in the editor? =
 When you add a CSS class called 'zoooom' to any image, the zoom will be applied on that particular image. Remember that the zooming works only when the displayed image is smaller than the loaded image (i.e. the image is shrinked with "width" and "height" attributes).
@@ -99,6 +103,8 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 * **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
 
 * The zoom doesn't work well with **Image Carousel** on **Avada** theme. You cannot use the zoom and the carousel on the same page.
+
+* The zoom doesn't work at all with the **WooCommerce Dynamic Gallery** plugin. 
 
 = Credits =
 
@@ -122,6 +128,15 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 7. Apply the zoom from Visual Composer, the Single Image element
 
 == Changelog ==
+
+= 1.2.9 =
+* Fix: if the full image isn't present in the srcset, add it
+* Fix: compatibility with the Bridge theme
+
+= 1.2.8 =
+* 04/21/2016
+* Fix: For WooCommerce galleries keep the thumnail's src in data-thumbnail-src. This will fix some esthetic issue with long images
+* Feature: add data-zoom-image attribute if the srcset is not present, but the "zoooom" class is present
 
 = 1.2.7 =
 * 04/11/2016

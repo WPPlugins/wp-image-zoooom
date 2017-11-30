@@ -19,7 +19,7 @@ $messages = $iz_admin->show_messages();
 
 <div class="wrap">
 
-<h2>WP WooCommerce Image Zoom</h2>
+<h2>WP Image Zoom</h2>
 
 <h2 class="nav-tab-wrapper woo-nav-tab-wrapper">
 
@@ -48,7 +48,7 @@ $messages = $iz_admin->show_messages();
 
         <?php
 
-        foreach ( array('enable_woocommerce', 'woo_cat', 'force_woocommerce', 'enable_mobile', 'force_lazyload' ) as $_field ) {
+        foreach ( array('enable_woocommerce', 'woo_cat', 'enable_mobile', 'force_lazyload' ) as $_field ) {
             $this_settings = $iz_admin->get_settings( $_field);
             $this_settings['value'] = $settings[$_field];
             $iz_forms_helper->input($this_settings['input_form'], $this_settings); 

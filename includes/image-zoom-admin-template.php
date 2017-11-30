@@ -18,7 +18,7 @@ $messages = $iz_admin->show_messages();
 
 <div class="wrap">
 
-<h2>WP WooCommerce Image Zoom</h2>
+<h2>WP Image Zoom</h2>
 
 <h2 class="nav-tab-wrapper woo-nav-tab-wrapper">
 
