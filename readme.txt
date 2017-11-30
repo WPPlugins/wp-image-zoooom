@@ -1,4 +1,4 @@
-=== WP Image Zoooom ===
+=== WP WooCommerce Image Zoom ===
 Created: 21/11/2015
 Contributors: diana_burduja
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana.burduja@gmail.com&lc=AT&item_name=Diana%20Burduja&item_number=WP%2dImage%2dZoooom%2dplugin&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted
@@ -16,7 +16,7 @@ Awesome image zoom plugin for images in posts/pages and for WooCommerce products
 
 = Description =
 
-Are you looking for a robust, modern and very configurable image zoom plugin? WP Image Zoooom will allow you easily to create a magnifying glass on your images, all from a very intuitive WP admin interface.
+Are you looking for a robust, modern and very configurable image zoom plugin? WP WooCommerce Image Zoom will allow you easily to create a magnifying glass on your images, all from a very intuitive WP admin interface.
 
 Allow your visitors to see the details of your images. Improve the user experience. Improve your revenue.
 
@@ -36,7 +36,7 @@ Allow your visitors to see the details of your images. Improve the user experien
 * This plugin is provided "as-is"; within the scope of WordPress. We will update this plugin to remain secure, and to follow WP coding standards.
 * If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](http://www.silkypress.com/).
 
-= Why should you upgrade to WP Image Zoooom Pro? =
+= Why should you upgrade to WP WooCommerce Image Zoom Pro? =
 
 * Works with WooCommerce variations
 * Works with Portfolio images
@@ -78,6 +78,9 @@ OR...
 = Does it work with W3 Total Cache? =
 Yes
 
+= If I have Visual Composer installed, how do I apply the zoom? =
+You can apply the zoom on the Single Image element from Visual Composer. See the following [screenshot](https://s.w.org/plugins/wp-image-zoooom/screenshot-7.jpg).
+
 = It display the zoom lens, but the picture is not enlarged =
 In order for the zoom to work you have to upload a bigger picture than the one presented on the website. This is how all the zoom plugins work, there is no workaround to that.
 
@@ -114,13 +117,18 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 
 5. General configuration menu
 
-6. WooCommerce product page with the Round Lens applied on the featured image
+6. WooCommerce product page with the Zoom Window applied on the featured image
+
+7. Apply the zoom from Visual Composer, the Single Image element
 
 == Changelog ==
 
 = 1.2.6 = 
 * 02/14/2016
 * Feature: Enable the zoom on the WooCommerce category pages 
+* Fix: replaced the <?= ?> with <?php echo ?> to make it work for PHP < 5.4 and short_open_tag = Off
+* Feature: you can tag a div with "zoooom" class in order to apply the zoom
+* Feature: compatibility with Visual Composer 
 
 = 1.2.5 = 
 * 01/19/2016

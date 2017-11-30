@@ -26,8 +26,8 @@ class ImageZoooom_Admin {
      */
     public function admin_menu() {
         add_menu_page(
-            __( 'Image Zoooom', 'zoooom' ),
-            __( 'Image Zoooom', 'zoooom' ),
+            __( 'WP Image Zoom', 'zoooom' ),
+            __( 'WP Image Zoom', 'zoooom' ),
             'administrator',
             'zoooom_settings',
             array( $this, 'admin_settings_page' ),
@@ -215,6 +215,12 @@ class ImageZoooom_Admin {
                 'value' => false,
                 'input_form' => 'checkbox',
             ),
+            'woo_cat' => array(
+                'label' => __('Enable the zoom on WooCommerce category pages', 'zoooom'),
+                'value' => false,
+                'input_form' => 'checkbox',
+            ),
+
             'force_woocommerce' => array(
                 'label' => __('Force it to work on WooCommerce', 'zoooom'),
                 'value' => true,
@@ -380,6 +386,7 @@ class ImageZoooom_Admin {
             return array(
                 'enable_woocommerce' => true,
                 'enable_mobile' => false,
+                'woo_cat' => false,
                 'force_woocommerce' => true,
                 'force_lazyload' => false,
             );
@@ -389,6 +396,8 @@ class ImageZoooom_Admin {
             $post['enable_woocommerce'] = false;
         if ( ! isset( $post['enable_mobile'] ) ) 
             $post['enable_mobile'] = false;
+        if ( ! isset( $post['woo_cat'] ) ) 
+            $post['woo_cat'] = false;
         if ( ! isset( $post['force_woocommerce'] ) ) 
             $post['force_woocommerce'] = false;
         if ( ! isset( $post['force_lazyload'] ) ) 
@@ -397,6 +406,7 @@ class ImageZoooom_Admin {
         $new_settings = array(
             'enable_woocommerce' => $this->validateCheckbox('enable_woocommerce', $post['enable_woocommerce']),
             'enable_mobile' => $this->validateCheckbox('enable_mobile', $post['enable_mobile']),
+            'woo_cat' => $this->validateCheckbox('woo_cat', $post['woo_cat']),
             'force_woocommerce' => $this->validateCheckbox('force_woocommerce', $post['force_woocommerce']),
             'force_lazyload' => $this->validateCheckbox('force_lazyload', $post['force_lazyload']),
         );

@@ -20,13 +20,13 @@ class ImageZoooom_FormsHelper {
         if ( !isset($args['active'] ) ) $args['active'] = '';
         ?>
            <div class="form-group">
-             <label class="<?= $this->label_class ?>"><?= $args['label'] ?></label>
+             <label class="<?php echo $this->label_class ?>"><?php echo $args['label'] ?></label>
        	      <div class="col-lg-8">
                 <?php foreach ($args['values'] as $_id => $_label) : ?>
 				<div class="radio">
 				  <label>
-                  <input type="radio" name="<?= $args['name'] ?>" id="<?= $_id ?>" value="<?= $_id ?>" <?= ($_id == $args['active']) ? 'checked=""' : '' ?>>
-                  <?= $_label ?>
+                  <input type="radio" name="<?php echo $args['name'] ?>" id="<?php echo $_id ?>" value="<?php echo $_id ?>" <?php echo ($_id == $args['active']) ? 'checked=""' : '' ?>>
+                  <?php echo $_label ?>
 				  </label>
 				</div>
                 <?php endforeach; ?>
@@ -42,14 +42,14 @@ class ImageZoooom_FormsHelper {
         if ( ! isset($args['description'] ) ) $args['description'] = '';
         ?>
         	<div class="form-group">
-            <label for="<?= $args['name'] ?>" class="<?= $this->label_class ?>"><?= $args['label'] ?> <?= $this->tooltip($args['description']) ?></label>
+            <label for="<?php echo $args['name'] ?>" class="<?php echo $this->label_class ?>"><?php echo $args['label'] ?> <?php echo $this->tooltip($args['description']) ?></label>
             <?php if (isset($args['post_input'])) : ?>
                 <div class="input-group">
             <?php else : ?>
                 <div class="input-group">
             <?php endif; ?>
-        <input type="text" class="form-control" id="<?= $args['name']?>" name="<?= $args['name'] ?>" value="<?= $args['value'] ?>" />
-            <?php if (isset($args['post_input'])) : ?><span class="input-group-addon"><?= $args['post_input'] ?></span>
+        <input type="text" class="form-control" id="<?php echo $args['name']?>" name="<?php echo $args['name'] ?>" value="<?php echo $args['value'] ?>" />
+            <?php if (isset($args['post_input'])) : ?><span class="input-group-addon"><?php echo $args['post_input'] ?></span>
             <?php endif; ?>
                 </div>
 			</div>
@@ -63,10 +63,10 @@ class ImageZoooom_FormsHelper {
         if ( ! isset($args['value'] ) ) $args['value'] = '';
         ?>
             <div class="form-group">
-            <label for="<?= $args['name'] ?>" class="<?= $this->label_class ?>"><?= $args['label'] ?></label>
+            <label for="<?php echo $args['name'] ?>" class="<?php echo $this->label_class ?>"><?php echo $args['label'] ?></label>
 				<div class="input-group">
-                <input type="color" class="form-control" id="<?= $args['name'] ?>" name="<?= $args['name'] ?>" value="<?= $args['value'] ?>">
-                <span class="input-group-addon" id="color-text-color-hex"><?= $args['value'] ?></span>
+                <input type="color" class="form-control" id="<?php echo $args['name'] ?>" name="<?php echo $args['name'] ?>" value="<?php echo $args['value'] ?>">
+                <span class="input-group-addon" id="color-text-color-hex"><?php echo $args['value'] ?></span>
 				</div>
 			</div>
 
@@ -79,10 +79,10 @@ class ImageZoooom_FormsHelper {
         if ( ! isset($args['value'] ) ) $args['value'] = false;
         ?>
             <div class="form-group">
-            <label for="<?= $args['name'] ?>" class="<?= $this->label_class ?>"><?= $args['label'] ?></label>
+            <label for="<?php echo $args['name'] ?>" class="<?php echo $this->label_class ?>"><?php echo $args['label'] ?></label>
                   <div class="input-group">
                     <label>
-                    <input type="checkbox" id="<?= $args['name'] ?>" name="<?= $args['name'] ?>" <?= ($args['value'] == true) ? 'checked=""' : '' ?> />
+                    <input type="checkbox" id="<?php echo $args['name'] ?>" name="<?php echo $args['name'] ?>" <?php echo ($args['value'] == true) ? 'checked=""' : '' ?> />
                     </label>
                    </div>
             </div>
@@ -96,15 +96,15 @@ class ImageZoooom_FormsHelper {
         if ( ! isset($args['value'] ) ) $args['value'] = '';
         ?>
         <div class="form-group">
-        <label for="<?= $args['name'] ?>" class="<?= $this->label_class?>"><?= $args['label'] ?></label>
+        <label for="<?php echo $args['name'] ?>" class="<?php echo $this->label_class?>"><?php echo $args['label'] ?></label>
         <div class="col-sm-7">
           <div class="btn-group btn-group-no-margin" data-toggle="buttons" id="btn-group-style-circle">
             <?php foreach( $args['values'] as $_id => $_value ) : ?>
-            <label class="btn btn-default<?= ($args['value'] == $_id) ? ' active' : '' ?> ">
-            <input type="radio" name="<?= $args['name'] ?>" id="<?= $_id ?>" value="<?= $_id ?>" <?=  ($args['value'] == $_id) ? 'checked' : '' ?> />
+            <label class="btn btn-default<?php echo ($args['value'] == $_id) ? ' active' : '' ?> ">
+            <input type="radio" name="<?php echo $args['name'] ?>" id="<?php echo $_id ?>" value="<?php echo $_id ?>" <?php echo  ($args['value'] == $_id) ? 'checked' : '' ?> />
             <div class="icon-in-label ndd-spot-icon icon-style-1">
               <div class="ndd-icon-main-element">
-              <img src="<?= $this->assets_url() . $_value[0] ?>"<?php 
+              <img src="<?php echo $this->assets_url() . $_value[0] ?>"<?php 
                 if ( ! empty($_value[1]) ) {
                     echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-originla-title="' . $_value[1] . '"';
                 }

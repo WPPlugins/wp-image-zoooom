@@ -18,7 +18,7 @@ $messages = $iz_admin->show_messages();
 
 <div class="wrap">
 
-<h2>WP Image Zoooom</h2>
+<h2>WP WooCommerce Image Zoom</h2>
 
 <h2 class="nav-tab-wrapper woo-nav-tab-wrapper">
 
@@ -33,14 +33,14 @@ $messages = $iz_admin->show_messages();
     <div class="row">
 
 
-    <?= $messages ?>
+    <?php echo $messages; ?>
     <div id="alert_messages">
     </div>
         
 <form class="form-horizontal" method="post" action="" id="form_settings">
 
 <div class="form-group">
-        <?= load_steps('Step 1', 'Choose the Lens Shape'); ?>
+        <?php echo load_steps('Step 1', 'Choose the Lens Shape'); ?>
 
         <?php 
             $lensShape = $iz_admin->get_settings( 'lensShape', $settings['lensShape']);
@@ -50,11 +50,11 @@ $messages = $iz_admin->show_messages();
         ?>
           <div class="btn-group" data-toggle="buttons" id="btn-group-style-circle">
             <?php foreach( $lensShape['values'] as $_id => $_value ) : ?>
-            <label class="btn btn-default<?= ($lensShape['value'] == $_id) ? ' active' : '' ?> ">
-            <input type="radio" name="<?= $lensShape['name'] ?>" id="<?= $_id ?>" value="<?= $_id ?>" <?=  ($lensShape['value'] == $_id) ? 'checked' : '' ?> />
+            <label class="btn btn-default<?php echo ($lensShape['value'] == $_id) ? ' active' : '' ?> ">
+            <input type="radio" name="<?php echo $lensShape['name'] ?>" id="<?php echo $_id ?>" value="<?php echo $_id ?>" <?php echo ($lensShape['value'] == $_id) ? 'checked' : '' ?> />
             <div class="icon-in-label ndd-spot-icon icon-style-1">
               <div class="ndd-icon-main-element">
-              <img src="<?= ImageZoooom()->plugins_url() . '/assets' . $_value[0] ?>"<?php 
+              <img src="<?php echo ImageZoooom()->plugins_url() . '/assets' . $_value[0] ?>"<?php 
                 if ( ! empty($_value[1]) ) {
                     echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-originla-title="' . $_value[1] . '"';
                 }
@@ -68,13 +68,13 @@ $messages = $iz_admin->show_messages();
     <div style="clear: both; margin-bottom: 50px;"></div>
 
 
-    <?= load_steps('Step 2', 'Check your configuration changes on the image'); ?>
-    <img id="demo" src="<?= $assets_url ?>/images/img1_medium.png" data-zoom-image="<?= $assets_url ?>/images/img1_large.png" width="300" />
+    <?php echo load_steps('Step 2', 'Check your configuration changes on the image'); ?>
+    <img id="demo" src="<?php echo $assets_url ?>/images/img1_medium.png" data-zoom-image="<?php echo $assets_url ?>/images/img1_large.png" width="300" />
 
 
     <div style="clear: both; margin-bottom: 50px;"></div>
 
-    <?= load_steps('Step 3', 'Make more fine-grained configurations on the zoom'); ?>
+    <?php echo load_steps('Step 3', 'Make more fine-grained configurations on the zoom'); ?>
     <ul class="nav nav-tabs">
         <li class="" id="tab_padding" style="width: 40px;"> &nbsp; </li>
         <li class="active" id="tab_general">
@@ -147,7 +147,7 @@ $messages = $iz_admin->show_messages();
 </div><!-- close "tab-content" -->
 
 
-    <?= load_steps('Step 4', 'Don\'t forget to save the changes in order to apply them on the website'); ?>
+    <?php echo load_steps('Step 4', 'Don\'t forget to save the changes in order to apply them on the website'); ?>
     <div class="form-group">
       <div class="col-lg-6">
       <button type="submit" class="btn btn-primary"><?php echo __('Save changes', 'zoooom'); ?></button>
