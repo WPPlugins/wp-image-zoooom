@@ -6,7 +6,7 @@ Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
 Tested up to: 4.4
-Stable tag: 1.2.3 
+Stable tag: 1.2.4 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,8 @@ Awesome image zoom plugin for images in posts/pages and for WooCommerce products
 Are you looking for a robust, modern and very configurable image zoom plugin? WP Image Zoooom will allow you easily to create a magnifying glass on your images, all from a very intuitive WP admin interface.
 
 Allow your visitors to see the details of your images. Improve the user experience. Improve your revenue.
+
+[youtube https://www.youtube.com/watch?v=jIuhEUGurHY]
 
 = Our users love these features =
 
@@ -85,6 +87,10 @@ This is an effect caused by the WordPres Admin Bar. Try logging out and check th
 = How to zoom an image without the button in the editor? =
 When you add a CSS class called 'zoooom' to any image, the zoom will be applied on that particular image. Remember that the zooming works only when the displayed image is smaller than the loaded image (i.e. the image is shrinked with "width" and "height" attributes).
 
+= If I want to use a "lazy load" plugin will it work? =
+We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugins/unveil-lazy-load/) and [WP images lazy loading](https://wordpress.org/plugins/wp-images-lazy-loading/) plugins. You also have to enable the "Compatible with LazyLoad" checkbox in the general settings.
+
+
 = Known Incompatibilities? =
 
 * **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
@@ -109,6 +115,9 @@ When you add a CSS class called 'zoooom' to any image, the zoom will be applied 
 6. WooCommerce product page with the Round Lens applied on the featured image
 
 == Changelog ==
+
+= 1.2.4 =
+* Fix: With WordPress 4.4 the WooCommerce thumbnail images were not switched for the main image
 
 = 1.2.3 = 
 * Fix: The tooltips for checkboxes were not working

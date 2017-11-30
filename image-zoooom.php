@@ -3,8 +3,9 @@
  * Plugin Name: WP Image Zoooom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author: Diana Burduja
+ * Author URI: http://www.silkypress.com
  * License: GPL2
  *
  * Text Domain: zoooom
@@ -23,7 +24,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.2.3';
+    public $version = '1.2.4';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -84,6 +85,7 @@ final class ImageZoooom {
 
         if ( isset($general['force_woocommerce']) && $general['force_woocommerce'] == 1 ) {
             add_filter( 'woocommerce_single_product_image_html', array( $this, 'woocommerce_single_product_image_html' ) );
+            add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'woocommerce_single_product_image_thumbnail_html' ) );
         }
 
         add_filter( 'woocommerce_single_product_image_html', array( $this, 'remove_prettyPhoto' ) );
@@ -98,7 +100,15 @@ final class ImageZoooom {
      * Force the WooCommerce large image to be loaded
      */
     function woocommerce_single_product_image_html( $content ) {
-        return preg_replace('@(-[0-9]+x[0-9]+).(jpg|jpeg|png|gif)@', '.$2', $content);
+        $content = preg_replace('@(-[0-9]+x[0-9]+).(jpg|jpeg|png|gif)@', '.$2', $content);
+        return preg_replace( '@ srcset="(.*?)"@', '', $content );
+    }
+
+    /**
+     * Force the WooCommerce to use the "src" attribute
+     */
+    function woocommerce_single_product_image_thumbnail_html( $content ) {
+        return preg_replace( '@ srcset="(.*?)"@', '', $content );
     }
 
     /**
@@ -241,7 +251,7 @@ final class ImageZoooom {
             $general['enable_mobile'] = false;
 
         if ( !isset( $general['force_woocommerce'] ) )
-            $general['force_woocommerce'] = false;
+            $general['force_woocommerce'] = true;
 
         if ( !isset( $general['force_lazyload'] ) )
             $general['force_lazyload'] = false;

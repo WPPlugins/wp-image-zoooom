@@ -13,6 +13,7 @@ if ( $settings == false ) {
     $settings = $iz_admin->validate_settings( array() );
 }
 $messages = $iz_admin->show_messages();
+$promo = $iz_admin->show_promo();
 
 ?>
 
@@ -33,6 +34,7 @@ $messages = $iz_admin->show_messages();
     <div class="row">
 
 
+    <?= $promo ?>
 
     <?= $messages ?>
     <div id="alert_messages">

@@ -217,7 +217,7 @@ class ImageZoooom_Admin {
             ),
             'force_woocommerce' => array(
                 'label' => __('Force it to work on WooCommerce', 'zoooom'),
-                'value' => false,
+                'value' => true,
                 'input_form' => 'checkbox',
             ),
             'force_lazyload' => array(
@@ -380,7 +380,7 @@ class ImageZoooom_Admin {
             return array(
                 'enable_woocommerce' => true,
                 'enable_mobile' => false,
-                'force_woocommerce' => false,
+                'force_woocommerce' => true,
                 'force_lazyload' => false,
             );
         }
@@ -496,6 +496,20 @@ class ImageZoooom_Admin {
         return $output;
     }
 
+
+    function show_promo() {
+        $between = array( '2015-12-25', '2016-01-01' );
+        $now = date('Y-m-d');
+        if ( $now < $between[0] || $now > $between[1] ) return;
+
+        $output = '<div class="image_zoom_promo">' .
+                '<a href="http://www.silkypress.com" target="_blank">' .
+                '<img src="http://www.silkypress.com/images/image_zoom_promo.png" />' .
+                '</a>' .
+                '</div>';
+
+        return $output;
+    }
 
 
     /**
