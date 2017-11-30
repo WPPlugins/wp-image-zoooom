@@ -497,21 +497,6 @@ class ImageZoooom_Admin {
     }
 
 
-    function show_promo() {
-        $between = array( '2015-12-25', '2016-01-01' );
-        $now = date('Y-m-d');
-        if ( $now < $between[0] || $now > $between[1] ) return;
-
-        $output = '<div class="image_zoom_promo">' .
-                '<a href="http://www.silkypress.com" target="_blank">' .
-                '<img src="http://www.silkypress.com/images/image_zoom_promo.png" />' .
-                '</a>' .
-                '</div>';
-
-        return $output;
-    }
-
-
     /**
      * Add a button to the TinyMCE toolbar
      * @access public

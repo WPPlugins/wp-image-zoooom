@@ -5,8 +5,8 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana
 Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
-Tested up to: 4.4
-Stable tag: 1.2.4 
+Tested up to: 4.4.2
+Stable tag: 1.2.6 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -95,6 +95,8 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 
 * **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
 
+* The zoom doesn't work well with **Image Carousel** on **Avada** theme. You cannot use the zoom and the carousel on the same page.
+
 = Credits =
 
 * Demo photo from http://pixabay.com/en/wordcloud-tagcloud-cloud-text-tag-679951/ under CC0 Public Domain license
@@ -116,10 +118,20 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 
 == Changelog ==
 
+= 1.2.6 = 
+* 02/14/2016
+* Feature: Enable the zoom on the WooCommerce category pages 
+
+= 1.2.5 = 
+* 01/19/2016
+* Added admin-notices 
+
 = 1.2.4 =
+* 12/24/2015
 * Fix: With WordPress 4.4 the WooCommerce thumbnail images were not switched for the main image
 
 = 1.2.3 = 
+* 11/21/2015
 * Fix: The tooltips for checkboxes were not working
 * Fix: 'Distance from the Main Image' was not having an effect on the frontend
 * Fix: removed the mousewheel zoom as it was not working
