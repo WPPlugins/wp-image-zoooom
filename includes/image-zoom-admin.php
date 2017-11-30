@@ -313,7 +313,7 @@ class ImageZoooom_Admin {
                $options[] = 'zoomWindowHeight: "' .$settings['zwHeight'].'"';
                $options[] = 'borderSize      : "' .$settings['zwBorderThickness'].'"';
                $options[] = 'borderColour    : "' .$settings['zwBorderColor'].'"';
-               $options[] = 'borderRadius    : "' .$settings['zwBorderRadius'].'"';
+               $options[] = 'zoomWindowShadow : "' .$settings['zwShadow'].'"';
                $options[] = 'lensFadeIn      : "' .$settings['lensFade'].'"';
                $options[] = 'lensFadeOut     : "' .$settings['lensFade'].'"';
                $options[] = 'zoomWindowFadeIn  :"' .$settings['zwFade'].'"';
@@ -366,6 +366,7 @@ class ImageZoooom_Admin {
         $new_settings['zwHeight'] = $this->validateRange('zwHeight', $new_settings['zwHeight'], 'int', 0, 2000);
         $new_settings['zwBorderThickness'] = $this->validateRange('zwBorderThickness', $new_settings['zwBorderThickness'], 'int', 0, 200);
         $new_settings['zwBorderRadius'] = $this->validateRange('zwBorderRadius', $new_settings['zwBorderRadius'], 'int', 0, 500);
+        $new_settings['zwShadow'] = $this->validateRange('zwShadow', $new_settings['zwShadow'], 'int', 0, 500);
         $new_settings['zwFade'] = $this->validateRange('zwFade', $new_settings['zwFade'], 'float', 0, 10);
         $new_settings['mousewheelZoom'] = $this->validateCheckbox('mousewheelZoom', $new_settings['mousewheelZoom']);
 

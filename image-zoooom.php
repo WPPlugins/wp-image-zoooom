@@ -3,7 +3,7 @@
  * Plugin Name: WP Image Zoooom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: Diana Burduja
  * License: GPL2
  *
@@ -23,7 +23,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.1.2';
+    public $version = '1.1.3';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -105,7 +105,7 @@ final class ImageZoooom {
      * Remove the lightbox
      */
     function remove_prettyPhoto( $content ) {
-        $replace = array( 'data-rel="prettyPhoto"', 'data-rel="prettyPhoto[product-gallery]"', 'data-rel="lightbox[product-gallery]"'); 
+        $replace = array( 'data-rel="prettyPhoto"', 'data-rel="lightbox"', 'data-rel="prettyPhoto[product-gallery]"', 'data-rel="lightbox[product-gallery]"'); 
 
         return str_replace( $replace, 'data-rel="zoomImage"', $content );
     }

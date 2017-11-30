@@ -5,8 +5,8 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=diana
 Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
-Tested up to: 4.2.4
-Stable tag: 1.1.2 
+Tested up to: 4.3
+Stable tag: 1.1.3 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,6 +41,7 @@ Allow your visitors to see the details of your images. Improve the user experien
 * You can choose the zoom window position (left or right from the image)
 * Works with Portfolio images
 * Works with Easy Digital Downloads featured images
+* Works with MarketPress - WordPress eCommerce
 * Custom theme support
 
 == Installation ==
@@ -72,6 +73,18 @@ OR...
 = Does it work with W3 Total Cache? =
 Yes
 
+= How to zoom an image without the buton in the editor? =
+When you add a CSS class called 'zoooom' to any image, the zoom will be applied on that particular image. Remember that the zooming works only when the displayed image is smaller than the loaded image (i.e. the image is shrinked with "width" and "height" attributes).
+
+= Known Incompatibilities? =
+
+* **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
+
+= Credits =
+
+* Demo photo from http://pixabay.com/en/wordcloud-tagcloud-cloud-text-tag-679951/ under CC0 Public Domain license
+
+
 == Screenshots ==
 
 1. Configuration menu for the Round Lens
@@ -86,15 +99,11 @@ Yes
 
 6. WooCommerce product page with the Round Lens applied on the featured image
 
-== Credits ==
-
-* Demo photo from http://pixabay.com/en/wordcloud-tagcloud-cloud-text-tag-679951/ under CC0 Public Domain license
-
-== Know Incompatibilities ==
-
-* **Black Studio Tiny MCE Widget** plugin and **SiteOrigin Widgets Bundle** plugin makes the Image Zoooom button doesn't show in the Edit Post and Edit Page editor
-
 == Changelog ==
+
+= 1.1.3 =
+* 08/18/2015
+* The Shadow Thickness was not working. 
 
 = 1.1.2 =
 * 08/05/2015
