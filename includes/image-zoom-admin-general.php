@@ -63,6 +63,8 @@ $messages = $iz_admin->show_messages();
       </div>
     </div>
 
+    <?php wp_nonce_field( 'iz_general' ); ?>
+
 </form>
 
 

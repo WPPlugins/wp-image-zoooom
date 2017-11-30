@@ -102,9 +102,9 @@ class ImageZoooom_Notices {
 
 
         if ( $notice == '12_days' ) {
-            $link = 'http://www.silkypress.com/wp-image-zoooom-pro-offer/';
+            $link = 'https://www.silkypress.com/wp-image-zoooom-pro-offer/';
         } else {
-            $link = 'http://www.silkypress.com/wp-image-zoooom-pro-special-offer/?a=' . $this->convert_numbers_letters( $this->activation_time );
+            $link = 'https://www.silkypress.com/wp-image-zoooom-pro-special-offer/?a=' . $this->convert_numbers_letters( $this->activation_time );
         }
 
         $lower_part = sprintf( '<div style="margin-top: 7px;"><a href="%s">%s</a> | <a href="#" class="dismiss_notice"  target="_parent">%s</a></div>', $link, 'Get WP Image Zoooom PRO', 'Dismiss this notice' ); 

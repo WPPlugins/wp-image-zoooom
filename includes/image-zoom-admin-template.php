@@ -56,7 +56,7 @@ $messages = $iz_admin->show_messages();
               <div class="ndd-icon-main-element">
               <img src="<?php echo ImageZoooom()->plugins_url() . '/assets' . $_value[0] ?>"<?php 
                 if ( ! empty($_value[1]) ) {
-                    echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-originla-title="' . $_value[1] . '"';
+                    echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-original-title="' . $_value[1] . '"';
                 }
 ?> />
               </div>
@@ -155,6 +155,8 @@ $messages = $iz_admin->show_messages();
     </div>
 
 </div><!-- close "form-group" -->
+
+    <?php wp_nonce_field( 'iz_template' ); ?>
 </form>
 
 

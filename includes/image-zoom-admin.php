@@ -250,6 +250,7 @@ class ImageZoooom_Admin {
 
         if ( isset( $_GET['tab'] ) && $_GET['tab'] == 'general' ) {
             if ( ! empty( $_POST ) ) {
+                check_admin_referer('iz_general');
                 $new_settings = $this->validate_general( $_POST );
                 update_option( 'zoooom_general', $new_settings );
                 $this->add_message( 'success', '<b>'.__('Your settings have been saved.', 'zoooom') . '</b>' );
@@ -264,6 +265,7 @@ class ImageZoooom_Admin {
         }
 
         if ( ! empty( $_POST ) ) {
+            check_admin_referer('iz_template');
             $new_settings = $this->validate_settings( $_POST );
             $new_settings_js = $this->generate_js_settings( $new_settings );
             update_option( 'zoooom_settings', $new_settings );

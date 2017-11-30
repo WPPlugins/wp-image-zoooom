@@ -106,7 +106,7 @@ class ImageZoooom_FormsHelper {
               <div class="ndd-icon-main-element">
               <img src="<?php echo $this->assets_url() . $_value[0] ?>"<?php 
                 if ( ! empty($_value[1]) ) {
-                    echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-originla-title="' . $_value[1] . '"';
+                    echo ' data-toggle="tooltip" data-placement="top" title="'.$_value[1].'" data-original-title="' . $_value[1] . '"';
                 }
 ?> />
               </div>

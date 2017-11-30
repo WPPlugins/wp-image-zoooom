@@ -5,7 +5,7 @@
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
  * Version: 1.2.9
  * Author: Diana Burduja
- * Author URI: http://www.silkypress.com
+ * Author URI: https://www.silkypress.com
  * License: GPL2
  *
  * Text Domain: zoooom
@@ -68,6 +68,7 @@ final class ImageZoooom {
          if ( is_admin() ) {
             include_once( 'includes/image-zoom-admin.php' );
             include_once( 'includes/image-zoom-notices.php' );
+            include_once( 'includes/image-zoom-warnings.php' );
          }
          add_action( 'template_redirect', array( $this, 'template_redirect' ) );
          add_action( 'vc_after_init', array( $this, 'js_composer' ) );
@@ -94,7 +95,7 @@ final class ImageZoooom {
         add_filter( 'the_content', array( $this, 'find_bigger_image' ), 40 );
 
         add_action( 'wp_enqueue_scripts', array( $this, 'wp_enqueue_scripts' ) );
-        add_action( 'wp_head', array( $this, 'show_js_settings' ) );
+        add_action( 'wp_head', array( $this, 'theme_bridge_compatibility' ) );
 
         add_filter( 'wp_calculate_image_srcset', array( $this, 'wp_calculate_image_srcset' ), 10, 5  );
     }
@@ -185,7 +186,7 @@ final class ImageZoooom {
                 continue;
             }
             // the image has an "-300x400.jpg" type ending
-            if ( false === preg_match( '@(-[0-9]+x[0-9]+).(jpg|png|gif)@', $image) ) {
+            if ( 0 == preg_match( '@ src="([^"]+)(-[0-9]+x[0-9]+).(jpg|png|gif)"@', $image) ) {
                 continue;
             }
 
@@ -211,154 +212,117 @@ final class ImageZoooom {
 
 
     /**
-     * Call the jquery.image_zoom.js with the right options
-     * Hooked to wp_head in $this->template_redirect
-     * @access public
-     */
-    public function show_js_settings() {
-        $options = get_option( 'zoooom_settings_js' );
-        $general = $this->get_option_general();
-
-        $with_woocommerce = true;
-        if ( ! $this->woocommerce_is_active() )
-            $with_woocommerce = false;
-
-        if ( !function_exists( 'is_product' ) || !is_product() ) 
-            $with_woocommerce = false;
-
-        if ( isset($general['enable_woocommerce']) && empty($general['enable_woocommerce']))
-            $with_woocommerce = false;
-
-        $lazy_load = '';
-        if ( isset($general['force_lazyload']) && $general['force_lazyload'] == 1 ) {
-            $lazy_load = '
-                if (typeof $.unveil === "function") { 
-                    $("img.unveil").unveil(0, function() {
-                        $(this).load(function() {
-                            $("img.zoooom").image_zoom(options);
-                            $(".zoooom img").image_zoom(options);
-                        });
-                    });
-                }';
-        }
-
-        $woocommerce_categories = '';
-        if ( isset( $general['woo_cat'] ) && $general['woo_cat'] == 1 ) {
-            $woocommerce_categories = '$(".tax-product_cat .products img").image_zoom(options);';
-        }
-
-        ?>
-        <script type="text/javascript">
-            /* <![CDATA[ */
-            jQuery(document).ready(function( $ ){
-                var options = {<?php echo $options; ?>};
-                $(".zoooom").image_zoom(options);
-                $(".zoooom img").image_zoom(options);
-
-                <?php echo $woocommerce_categories . $lazy_load; ?>
-
-                $(window).bind('resize', function(e) {
-                    window.resizeEvt;
-                    $(window).resize(function() {
-                        clearTimeout(window.resizeEvt);
-                        window.resizeEvt = setTimeout(function() {
-                            $(".zoomContainer").remove();
-                            $(".zoooom").image_zoom(options);
-                            $(".zoooom img").image_zoom(options);
-                            $(".attachment-shop_single").image_zoom(options);
-                        }, 500);
-                    });
-                });
-
-                
-                <?php if ( $with_woocommerce ) : ?>
-                $(".attachment-shop_single").image_zoom(options);
-
-                $("a[data-rel^='zoomImage']").each(function(index){
-                    $(this).click(function(event){
-                        // If there are more than one WooCommerce gallery, exchange the thumbnail with the closest .attachment-shop_single
-                        var obj1 = $(".attachment-shop_single");
-                        if ( obj1.length > 1 ) {
-                            var obj1 = $(this).closest('.images').find( $(".attachment-shop_single") );
-                        }
-                        var obj2 = $(this).find("img");
-
-                        event.preventDefault();
-
-                        if ( obj2.hasClass('attachment-shop_single') === false ) {
-
-                            // Remove the srcset and sizes
-                            obj1.removeAttr('srcset').removeAttr('sizes');
-                            obj2.removeAttr('srcset').removeAttr('sizes');
-
-                            var thumb_src = obj2.attr('src');
-
-                            // Exchange the attributes
-                            $.each(['alt', 'title'], function(key,attr) {
-                                var temp;
-                                if ( obj1.attr( attr ) ) temp = obj1.attr( attr ); 
-                                if ( obj2.attr( attr ) ) {
-                                    obj1.attr(attr, obj2.attr(attr) );
-                                } else {
-                                    obj1.removeAttr( attr );
-                                }
-                                if ( temp && temp.length > 0 ) {
-                                    obj2.attr(attr, temp);
-                                } else {
-                                    obj2.removeAttr( attr );
-                                }
-                            });
-
-                            // Exchange the link sources
-                            var temp;
-                            temp = obj2.parent().attr('href');
-                            obj2.parent().attr('href', obj1.parent().attr('href'));
-                            obj1.parent().attr('href', temp );
-
-                            // Set the obj1.src = the link source
-                            obj1.attr('src', temp ); 
-
-                            // Set the obj2.src = data-thumbnail-src
-                            if ( obj1.data('thumbnail-src') ) {
-                                obj2.attr( 'src', obj1.attr('data-thumbnail-src'));
-                            }
-
-                            // Set the obj1.data-thumbnail-src
-                            obj1.attr('data-thumbnail-src', thumb_src ); 
-
-                            // Remove the old zoom and reactive the new zoom
-                            $(".zoomContainer").remove();
-                            $(".attachment-shop_single").image_zoom(options);
-                        }
-
-                    });
-                });
-
-                <?php endif; ?>
-            });
-            /* ]]> */
-        </script>
-        <?php
-
-        $this->theme_bridge_compatibility();
-    }
-
-    /**
      * Enqueue the jquery.image_zoom.js
      * Hooked to wp_enqueue_scripts in $this->template_redirect
      * @access public
      */
     public function wp_enqueue_scripts() {
+        $prefix = '.min';
         if ( $this->testing == true ) {
-            wp_register_script( 'image_zoooom', $this->plugins_url( '/assets/js/jquery.image_zoom.js' ), array( 'jquery' ), $this->version, false );
-            wp_enqueue_script( 'image_zoooom' );
-        } else {
-            wp_register_script( 'image_zoooom', $this->plugins_url( '/assets/js/jquery.image_zoom.min.js' ), array( 'jquery' ), $this->version, false );
-            wp_enqueue_script( 'image_zoooom' );
+            $prefix = '';
         }
 
+        // Load the jquery.image_zoom.js
+        wp_register_script( 'image_zoooom', $this->plugins_url( '/assets/js/jquery.image_zoom'.$prefix.'.js' ), array( 'jquery' ), $this->version, false);
+        wp_enqueue_script( 'image_zoooom' );
+
+        // Load the image_zoom-init.js
+        wp_register_script( 'image_zoooom-init', $this->plugins_url( '/assets/js/image_zoom-init.js' ), array( 'jquery' ), $this->version, false);
+        wp_localize_script( 'image_zoooom-init', 'IZ', $this->get_localize_vars());
+        wp_enqueue_script( 'image_zoooom-init' );
+
+        // Remove the prettyPhoto
         wp_dequeue_script( 'prettyPhoto' );
         wp_dequeue_script( 'prettyPhoto-init' );
+    }
+
+    function get_localize_vars() {
+        $general = $this->get_option_general();
+        $options = $this->get_options_for_zoom();
+
+        $default = array(
+            'with_woocommerce' => '1',
+            'woo_categories' => (isset($general['woo_cat']) && $general['woo_cat'] == 1 ) ? '1' : '0',
+            'lazy_load' => ( isset($general['force_lazyload']) && $general['force_lazyload'] == 1 ) ? '1' : '0',
+            'options' => $options,
+        );
+
+        $with_woocommerce = true;
+        if ( ! $this->woocommerce_is_active() )
+            $default['with_woocommerce'] = '0';
+
+        if ( !function_exists( 'is_product' ) || !is_product() ) 
+            $default['with_woocommerce'] = '0';
+
+        if ( isset($general['enable_woocommerce']) && empty($general['enable_woocommerce']))
+            $default['with_woocommerce'] = '0';
+
+        return $default;
+    }
+
+    function get_options_for_zoom() {
+        $i = get_option( 'zoooom_settings' );
+        $o = array();
+
+        switch ( $i['lensShape'] ) {
+            case 'none' : 
+                $o = array(
+                    'zoomType' => 'inner',
+                    'cursor' => $i['cursorType'],
+                    'easingAmount' => $i['zwEasing'],
+                );
+                break;
+            case 'square' :
+            case 'round' :
+                $o = array(
+                    'lensShape' => $i['lensShape'],
+                    'zoomType' => 'lens',
+                    'lensSize' => $i['lensSize'],
+                    'borderSize' => $i['borderThickness'], 
+                    'borderColour' => $i['borderColor'],
+                    'cursor' => $i['cursorType'],
+                    'lensFadeIn' => $i['lensFade'],
+                    'lensFadeOut' => $i['lensFade'],
+                );
+                if ( $i['tint'] == true ) {
+                    $o['tint'] = 'true';
+                    $o['tintColour'] = $i['tintColor'];
+                    $o['tintOpacity'] = $i['tintOpacity'];
+                }
+ 
+                break;
+            case 'square' :
+                break;
+            case 'zoom_window' :
+                $o = array(
+                   'lensShape' => 'square',
+                   'lensSize' => $i['lensSize'], 
+                   'lensBorderSize' => $i['borderThickness'], 
+                   'lensBorderColour' => $i['borderColor'], 
+                   'borderRadius' => $i['zwBorderRadius'], 
+                   'cursor' => $i['cursorType'],
+                   'zoomWindowWidth' => $i['zwWidth'],
+                   'zoomWindowHeight' => $i['zwHeight'],
+                   'zoomWindowOffsetx' => $i['zwPadding'],
+                   'borderSize' => $i['zwBorderThickness'],
+                   'borderColour' => $i['zwBorderColor'],
+                   'zoomWindowShadow' => $i['zwShadow'],
+                   'lensFadeIn' => $i['lensFade'],
+                   'lensFadeOut' => $i['lensFade'],
+                   'zoomWindowFadeIn' => $i['zwFade'],
+                   'zoomWindowFadeOut' => $i['zwFade'],
+                   'easingAmount  ' => $i['zwEasing'],
+                );
+
+                if ( $i['tint'] == true ) {
+                    $o['tint'] = 'true';
+                    $o['tintColour'] = $i['tintColor'];
+                    $o['tintOpacity'] = $i['tintOpacity'];
+                }
+
+                break;
+        }
+        return $o;
     }
 
 

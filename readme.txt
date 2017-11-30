@@ -34,7 +34,7 @@ Allow your visitors to see the details of your images. Improve the user experien
 = Notes =
 
 * This plugin is provided "as-is"; within the scope of WordPress. We will update this plugin to remain secure, and to follow WP coding standards.
-* If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](http://www.silkypress.com/).
+* If you prefer more dedicated support, with more advanced and powerful plugin features, please consider upgrading to [WP Image Zoooom Pro](https://www.silkypress.com/).
 
 = Why should you upgrade to WP Image Zoom Pro? =
 
@@ -132,6 +132,7 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 = 1.2.9 =
 * Fix: if the full image isn't present in the srcset, add it
 * Fix: compatibility with the Bridge theme
+* Fix: set the data-zoom-image attribute as having priority over the srcset attribute
 
 = 1.2.8 =
 * 04/21/2016
