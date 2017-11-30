@@ -6,7 +6,7 @@ Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
 Tested up to: 4.3.1
-Stable tag: 1.1.4 
+Stable tag: 1.2.1 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -100,6 +100,15 @@ When you add a CSS class called 'zoooom' to any image, the zoom will be applied 
 6. WooCommerce product page with the Round Lens applied on the featured image
 
 == Changelog ==
+
+= 1.2.1 =
+* 10/20/2015
+* Added compatibility with LazyLoad (unveil.js)
+* Fix: with round and square lens the zoom was flickering when getting out of the image area. (https://wordpress.org/support/topic/lazyload-conflicts-more)
+
+= 1.2.0 =
+* 10/13/2015
+* Added .pot file for translation.
 
 = 1.1.4 =
 * 10/07/2015

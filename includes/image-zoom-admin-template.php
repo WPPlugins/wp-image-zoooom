@@ -79,13 +79,13 @@ $messages = $iz_admin->show_messages();
     <ul class="nav nav-tabs">
         <li class="" id="tab_padding" style="width: 40px;"> &nbsp; </li>
         <li class="active" id="tab_general">
-            <a href="#general_settings" data-toggle="tab" aria-expanded="true">General</a>
+        <a href="#general_settings" data-toggle="tab" aria-expanded="true"><?php _e('General'); ?></a>
         </li>
         <li class="" id="tab_lens">
-            <a href="#lens_settings" data-toggle="tab" aria-expanded="false">Lens</a>
+        <a href="#lens_settings" data-toggle="tab" aria-expanded="false"><?php _e('Lens'); ?></a>
         </li>
         <li class="" id="tab_zoom_window">
-            <a href="#zoom_window_settings" data-toggle="tab" aria-expanded="false">Zoom Window</a>
+        <a href="#zoom_window_settings" data-toggle="tab" aria-expanded="false"><?php _e('Zoom Window'); ?></a>
         </li>
     </ul>
 

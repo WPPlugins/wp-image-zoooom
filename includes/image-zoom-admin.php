@@ -226,6 +226,12 @@ class ImageZoooom_Admin {
                 'value' => false,
                 'input_form' => 'checkbox',
             ),
+            'force_lazyload' => array(
+                'label' => __('Compatible with LazyLoad (unveil.js)', 'zoooom'),
+                'value' => false,
+                'input_form' => 'checkbox',
+            ),
+
         );
         if ( isset( $settings[$id] ) ) {
             $settings[$id]['name'] = $id;
@@ -381,6 +387,7 @@ class ImageZoooom_Admin {
                 'enable_woocommerce' => true,
                 'enable_mobile' => false,
                 'force_woocommerce' => false,
+                'force_lazyload' => false,
             );
         }
 
@@ -390,11 +397,14 @@ class ImageZoooom_Admin {
             $post['enable_mobile'] = false;
         if ( ! isset( $post['force_woocommerce'] ) ) 
             $post['force_woocommerce'] = false;
+        if ( ! isset( $post['force_lazyload'] ) ) 
+            $post['force_lazyload'] = false;
 
         $new_settings = array(
             'enable_woocommerce' => $this->validateCheckbox('enable_woocommerce', $post['enable_woocommerce']),
             'enable_mobile' => $this->validateCheckbox('enable_mobile', $post['enable_mobile']),
             'force_woocommerce' => $this->validateCheckbox('force_woocommerce', $post['force_woocommerce']),
+            'force_lazyload' => $this->validateCheckbox('force_lazyload', $post['force_lazyload']),
         );
 
         return $new_settings;

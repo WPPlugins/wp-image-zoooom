@@ -3,7 +3,7 @@
  * Plugin Name: WP Image Zoooom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.1.4
+ * Version: 1.2.1
  * Author: Diana Burduja
  * License: GPL2
  *
@@ -23,7 +23,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.1.4';
+    public $version = '1.2.1';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -130,21 +130,34 @@ final class ImageZoooom {
         if ( isset($general['enable_woocommerce']) && empty($general['enable_woocommerce']))
             $with_woocommerce = false;
 
+        $lazy_load = '';
+        if ( isset($general['force_lazyload']) && $general['force_lazyload'] == 1 ) {
+            $lazy_load = '
+                if (typeof $.unveil === "function") { 
+                    $("img.unveil").unveil(0, function() {
+                        $(this).load(function() {
+                            $("img.zoooom").image_zoom(options);
+                        });
+                    });
+                }';
+        }
 
         echo '<script type="text/javascript">
             /* <![CDATA[ */
-            jQuery(document).ready(function(){
+            jQuery(document).ready(function( $ ){
                 var options = {'.$options.'};
-                jQuery(".zoooom").image_zoom(options);
+                $(".zoooom").image_zoom(options);
 
-                jQuery(window).bind(\'resize\', function(e) {
+                '.$lazy_load.'
+
+                $(window).bind(\'resize\', function(e) {
                     window.resizeEvt;
-                    jQuery(window).resize(function() {
+                    $(window).resize(function() {
                         clearTimeout(window.resizeEvt);
                         window.resizeEvt = setTimeout(function() {
-                            jQuery(".zoomContainer").remove();
-                            jQuery(".zoooom").image_zoom(options);
-                            jQuery(".attachment-shop_single").image_zoom(options);
+                            $(".zoomContainer").remove();
+                            $(".zoooom").image_zoom(options);
+                            $(".attachment-shop_single").image_zoom(options);
                         }, 500);
                     });
                 });
@@ -152,22 +165,22 @@ final class ImageZoooom {
                 ';
                 if ( $with_woocommerce ) {
                 echo '    
-                jQuery(".attachment-shop_single").image_zoom(options);
+                $(".attachment-shop_single").image_zoom(options);
 
-                jQuery("a[data-rel^=\'zoomImage\']").each(function(index){
-                    jQuery(this).click(function(event){
+                $("a[data-rel^=\'zoomImage\']").each(function(index){
+                    $(this).click(function(event){
                         event.preventDefault();
-                        var main_image = jQuery(".attachment-shop_single");
+                        var main_image = $(".attachment-shop_single");
                         var old_src = main_image.attr(\'src\');
-                        var new_source = jQuery(this).attr(\'href\');
+                        var new_source = $(this).attr(\'href\');
                         main_image.attr(\'src\', new_source); 
                         main_image.parent().attr(\'href\', new_source);
                         main_image.image_zoom(options);
-                        jQuery(this).find(\'img\').attr(\'src\', old_src);
-                        jQuery(this).attr(\'href\', old_src);
+                        $(this).find(\'img\').attr(\'src\', old_src);
+                        $(this).attr(\'href\', old_src);
 
-                        jQuery(".zoomContainer").remove();
-                        jQuery(".attachment-shop_single").image_zoom(options);
+                        $(".zoomContainer").remove();
+                        $(".attachment-shop_single").image_zoom(options);
                 });
                 });';
                 }
@@ -229,6 +242,9 @@ final class ImageZoooom {
 
         if ( !isset( $general['force_woocommerce'] ) )
             $general['force_woocommerce'] = false;
+
+        if ( !isset( $general['force_lazyload'] ) )
+            $general['force_lazyload'] = false;
 
        return $general; 
     }
