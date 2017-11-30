@@ -6,7 +6,7 @@ Email: diana@burduja.eu
 Tags: e-commerce, featured image, hover over image zoom, image, image zoom, image     zoom plugin, image magnification, image magnifier, jquery picture zoom, magnifier, magnify image, magnifying glass, mouse over image zoom, panorama, picture zoom, product image, product zoom, product magnification, product magnifier, responsive, woocommerce product zoom, woocommerce zoom, woocommerce  magnifying glass, zoom, zoom image, zoom plugin
 Requires at least: 3.0.1
 Tested up to: 4.6
-Stable tag: 1.3.0 
+Stable tag: 1.3.1 
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,7 +86,7 @@ In order for the zoom to work you have to upload a bigger picture than the one p
 
 In case you did upload a bigger picture and the zoom still isn't working, you might try to deactivate the Jetpack Photon module. The module resizes the image and interferes with the zoom.
 
-= The zoom window is about 1cm lower than the zoom window =
+= The zoom window is about 1cm lower than the zoomed image =
 This is an effect caused by the WordPres Admin Bar. Try logging out and check the zoom again.
 
 Another cause could be the "CSS Animation" settings within Visual Composer. If you want to keep the animation effect and still have the zoom, I recommend you upgrade to the WP Image Zooom PRO, as there the zoom window is totally differently constructed and the animation doesn't affect the zoom.
@@ -130,6 +130,9 @@ We can ensure compatibility with [Unveil Lazy Load](https://wordpress.org/plugin
 7. Apply the zoom from Visual Composer, the Single Image element
 
 == Changelog ==
+
+= 1.3.1 =
+* Fix: remove the prettyPhoto only if WooCommerce is active and only on product pages
 
 = 1.3.0 =
 * Fix: PHP Notice when adding two arrays without checking first the variable type
