@@ -3,7 +3,7 @@
  * Plugin Name: WP Image Zoooom
  * Plugin URI: https://wordpress.org/plugins/wp-image-zoooom/
  * Description: Add zoom effect over the an image, whether it is an image in a post/page or the featured image of a product in a WooCommerce shop 
- * Version: 1.1.3
+ * Version: 1.1.4
  * Author: Diana Burduja
  * License: GPL2
  *
@@ -23,7 +23,7 @@ if ( ! class_exists( 'ImageZoooom' ) ) :
  * @class ImageZoooom
  */
 final class ImageZoooom {
-    public $version = '1.1.3';
+    public $version = '1.1.4';
     public $testing = false;
     public $free = true;
     protected static $_instance = null; 
@@ -137,6 +137,18 @@ final class ImageZoooom {
                 var options = {'.$options.'};
                 jQuery(".zoooom").image_zoom(options);
 
+                jQuery(window).bind(\'resize\', function(e) {
+                    window.resizeEvt;
+                    jQuery(window).resize(function() {
+                        clearTimeout(window.resizeEvt);
+                        window.resizeEvt = setTimeout(function() {
+                            jQuery(".zoomContainer").remove();
+                            jQuery(".zoooom").image_zoom(options);
+                            jQuery(".attachment-shop_single").image_zoom(options);
+                        }, 500);
+                    });
+                });
+
                 ';
                 if ( $with_woocommerce ) {
                 echo '    
@@ -153,7 +165,10 @@ final class ImageZoooom {
                         main_image.image_zoom(options);
                         jQuery(this).find(\'img\').attr(\'src\', old_src);
                         jQuery(this).attr(\'href\', old_src);
-                    });
+
+                        jQuery(".zoomContainer").remove();
+                        jQuery(".attachment-shop_single").image_zoom(options);
+                });
                 });';
                 }
             echo '});
